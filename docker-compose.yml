@@ -1,0 +1,38 @@
+services:
+  web:
+    build: ./web
+    ports: ["${WEB_PORT:-8080}:80"]
+    depends_on:
+      api: { condition: service_healthy }
+    networks: [front]
+    restart: unless-stopped
+
+  api:
+    build: ./api
+    environment:
+      REDIS_HOST: redis
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?Set ADMIN_TOKEN in the .env file}
+    depends_on:
+      redis: { condition: service_healthy }
+    networks: [front, back]
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [store-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [back]
+    restart: unless-stopped
+
+networks:
+  front:
+  back:
+    internal: true
+
+volumes:
+  store-data:
