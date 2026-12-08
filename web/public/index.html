@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OUTFIT-122 | Menswear with 3D Try-On</title>
+<meta name="description" content="Premium menswear. Try outfits on a 3D mannequin set to your height, build and skin tone, then order online.">
+<meta property="og:title" content="OUTFIT-122 | Try it on before you buy">
+<meta property="og:description" content="Premium menswear with 3D virtual try-on.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="glass">
+  <a class="brand" href="#home">OUTFIT<span>-122</span></a>
+  <nav><a href="#fit">My fit</a><a href="#shop">Shop</a><a href="#look">My look</a><a href="#track">Track</a></nav>
+  <button class="btn" id="bagBtn">Bag <b id="bagCount">0</b></button>
+</header>
+
+<aside id="stage" aria-label="3D try-on">
+  <div class="halo"></div>
+  <canvas id="view" aria-label="3D mannequin wearing your selected outfit. Drag or use arrow keys to turn." tabindex="0"></canvas>
+  <p id="noGl" hidden>3D view needs WebGL. You can still shop and order.</p>
+  <div class="turns glass">
+    <button data-yaw="0">Front</button><button data-yaw="-0.38">Angle</button><button data-yaw="-1.5708">Side</button><button data-yaw="3.1416">Back</button>
+  </div>
+</aside>
+
+<main>
+  <svg id="stream" aria-hidden="true"><path/><path/></svg>
+
+  <section id="home">
+    <p class="kicker">Menswear</p>
+    <h1>Try it on<br><em>before</em> you buy.</h1>
+    <p class="lead">Set the mannequin to your height and build, dress it in our pieces, and order the look you like.</p>
+    <p><a class="btn solid" href="#fit">Start my fitting</a> <a class="btn" href="#shop">See the collection</a></p>
+  </section>
+
+  <section id="fit">
+    <h2>My fit</h2>
+    <div class="card glass">
+      <label>Height <output id="hOut"></output><input type="range" id="height" min="155" max="198" value="175"></label>
+      <label>Chest in inches <output id="cOut"></output><input type="range" id="chest" min="34" max="46" value="40"></label>
+      <fieldset id="build"><legend>Build</legend></fieldset>
+      <fieldset id="skin"><legend>Skin tone</legend></fieldset>
+      <fieldset id="occasion"><legend>Dressing for</legend></fieldset>
+      <button class="btn solid" id="suggest">Suggest an outfit</button>
+      <p id="sizeTip" role="status"></p>
+    </div>
+  </section>
+
+  <section id="shop">
+    <h2>The collection</h2>
+    <div id="filters" class="chips"></div>
+    <div id="grid" role="list"></div>
+  </section>
+
+  <section id="look">
+    <h2>My look</h2>
+    <div class="card glass">
+      <ul id="lookList"></ul>
+      <p class="total">Look total <b id="lookTotal"></b></p>
+      <p><button class="btn solid" id="addLook">Add look to bag</button> <button class="btn" id="share">Share on WhatsApp</button></p>
+    </div>
+  </section>
+
+  <section id="track">
+    <h2>Track my order</h2>
+    <form class="card glass" id="trackForm">
+      <label>Order number<input name="id" placeholder="O122-XXXXXXXX" required></label>
+      <label>Mobile number<input name="phone" inputmode="numeric" maxlength="10" required></label>
+      <button class="btn solid">Check status</button>
+      <p id="trackOut" role="status"></p>
+    </form>
+    <footer>© OUTFIT-122 · <a href="admin.html">Store login</a></footer>
+  </section>
+</main>
+
+<dialog id="bag" class="glass">
+  <button class="btn close" data-close>Close</button>
+  <h2>Your bag</h2>
+  <ul id="bagList"></ul>
+  <p class="total">Total <b id="bagTotal"></b></p>
+  <form id="checkout">
+    <label>Name<input name="name" autocomplete="name" required minlength="2"></label>
+    <label>Mobile number<input name="phone" autocomplete="tel-national" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required></label>
+    <label>Payment<select name="payment"><option value="cod">Cash on delivery</option><option value="pickup">Pick up and pay at store</option></select></label>
+    <label>Delivery address<textarea name="address" autocomplete="street-address" rows="3"></textarea></label>
+    <button class="btn solid">Place order</button>
+  </form>
+  <p id="orderOut" role="status"></p>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="avatar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
