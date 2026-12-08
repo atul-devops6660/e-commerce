@@ -1,0 +1,15 @@
+[
+ {"id":"oxford-white","name":"Ivory Oxford Shirt","slot":"top","style":"shirt","color":"#f1eee8","price":1799,"occasion":["office","wedding"],"sizes":["S","M","L","XL","XXL"],"stock":25},
+ {"id":"stripe-shirt","name":"Bordeaux Stripe Shirt","slot":"top","style":"shirt","pattern":"stripe","color":"#8c2f45","price":1999,"occasion":["office","party"],"sizes":["S","M","L","XL","XXL"],"stock":20},
+ {"id":"polo-wine","name":"Wine Knit Polo","slot":"top","style":"polo","color":"#6d1f33","price":1299,"occasion":["casual","office"],"sizes":["S","M","L","XL","XXL"],"stock":30},
+ {"id":"tee-black","name":"Onyx Crew Tee","slot":"top","style":"tee","color":"#22201f","price":799,"occasion":["casual","party"],"sizes":["S","M","L","XL","XXL"],"stock":40},
+ {"id":"kurta-cream","name":"Cream Festive Kurta","slot":"top","style":"kurta","color":"#e6d8bd","price":2499,"occasion":["wedding"],"sizes":["S","M","L","XL","XXL"],"stock":15},
+ {"id":"blazer-burgundy","name":"Burgundy Blazer","slot":"layer","style":"blazer","color":"#5e1426","price":5999,"occasion":["wedding","party","office"],"sizes":["S","M","L","XL","XXL"],"stock":10},
+ {"id":"jacket-charcoal","name":"Charcoal Bomber","slot":"layer","style":"bomber","color":"#3a3a40","price":3499,"occasion":["casual","party"],"sizes":["S","M","L","XL","XXL"],"stock":14},
+ {"id":"chino-sand","name":"Sand Chinos","slot":"bottom","style":"trouser","color":"#b9a27f","price":1899,"occasion":["casual","office"],"sizes":["30","32","34","36","38"],"stock":25},
+ {"id":"trouser-black","name":"Black Tailored Trousers","slot":"bottom","style":"trouser","color":"#1d1c20","price":2299,"occasion":["office","wedding","party"],"sizes":["30","32","34","36","38"],"stock":22},
+ {"id":"denim-indigo","name":"Indigo Slim Jeans","slot":"bottom","style":"trouser","color":"#2c3d5e","price":2199,"occasion":["casual","party"],"sizes":["30","32","34","36","38"],"stock":28},
+ {"id":"shorts-olive","name":"Olive Shorts","slot":"bottom","style":"shorts","color":"#6a6b45","price":999,"occasion":["casual"],"sizes":["30","32","34","36","38"],"stock":18},
+ {"id":"loafer-brown","name":"Cognac Loafers","slot":"shoes","style":"shoe","color":"#6b3a22","price":2999,"occasion":["office","wedding","party"],"sizes":["7","8","9","10","11"],"stock":16},
+ {"id":"sneaker-white","name":"White Court Sneakers","slot":"shoes","style":"shoe","color":"#eeeeee","price":2499,"occasion":["casual"],"sizes":["7","8","9","10","11"],"stock":20}
+]
